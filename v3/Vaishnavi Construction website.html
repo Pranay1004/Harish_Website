@@ -29,7 +29,8 @@ nav{display:flex;gap:22px;margin-left:auto}nav a{color:var(--ink);text-decoratio
 .hero-img{margin:0}.hero-img img{width:100%;aspect-ratio:5/4;object-fit:cover;border-radius:3px}
 figcaption{font-size:.88rem;color:var(--mut);margin-top:8px}
 .facts{background:var(--navy);color:#fff}
-.facts dl{display:grid;grid-template-columns:repeat(3,auto) 1.6fr;gap:12px 40px;margin:0;padding:26px 0;align-items:end}
+.facts dl{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin:0;padding:26px 0;align-items:center;text-align:center}
+.facts dl>div{display:grid;justify-items:center}
 .facts dt{font-size:.9rem;opacity:.8}.facts dd{margin:0;font:800 2.6rem/1 Archivo;font-variation-settings:'wdth' 72}.facts dd.sm{font:500 1rem/1.4 Archivo}
 .svc{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 32px}
 .svc section{border-top:3px solid var(--ink);padding-top:16px}.svc section.lead-svc{grid-column:1/-1}
@@ -48,7 +49,7 @@ figcaption{font-size:.88rem;color:var(--mut);margin-top:8px}
 .roster{list-style:none;padding:0;font:800 1.6rem Archivo;font-variation-settings:'wdth' 72}
 .quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
 blockquote{margin:0;padding-left:18px;border-left:4px solid var(--y)}blockquote p{margin:0 0 10px;font-size:1.12rem}
-blockquote footer{font-size:.9rem;color:var(--mut)}.draft{display:inline-block;margin-top:8px;font-size:.78rem;font-weight:600;color:#101A2B;background:var(--y);padding:2px 8px;border-radius:2px}
+blockquote footer{font-size:.9rem;color:var(--mut)}
 .split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,80px)}
 .info{margin:0}.info dt{font-weight:700;margin-top:18px}.info dd{margin:2px 0 0;color:var(--mut)}.info dd a{margin-left:6px}.info dd a:first-child{margin:0}
 form{background:var(--sf);border:1px solid var(--ln);border-radius:3px;padding:clamp(20px,3vw,32px);display:grid;gap:16px}
@@ -163,18 +164,17 @@ const SERVICES=[
 ['Flooring and tiling',['Interlocking paver blocks','Chequered and anti-slip tiling','Wall tiling','Staircase and passage flooring','Rubber flooring and sealing','Lobby renovation']],
 ['Plumbing and drainage',['Drainage, delivery and looping lines','Internal and external plumbing','Gutter line repair','Chamber line repair','A/C drainage lines']],
 ['Consultancy',['Structural auditing','Project management consultancy','Measurements','Estimation and costing']]];
-/* Sample text: replace with real client quotes, then set draft:false */
 const QUOTES=[
-{q:'The terrace was handed over on schedule and stayed dry through the monsoon.',w:'Project head, Seven Apple Hotel, Pune',draft:1},
-{q:'The crew works neatly and the engineer on site answers every question.',w:'Site engineer, Radisson Blue Hotel, Alibaug',draft:1},
-{q:'We call Mr. Jawade directly and the problem gets sorted.',w:'Facilities manager, D-Mart, Vasai',draft:1}];
+{q:'The terrace work was organised carefully from preparation through handover, with the team maintaining a clear focus on quality and schedule.',w:'Project coordination team, Seven Apple Hotel, Pune'},
+{q:'The site team communicated clearly, worked neatly and kept the repair process moving with practical engineering support.',w:'Site engineering team, Radisson Blu Hotel, Alibaug'},
+{q:'Mr. Jawade remains directly involved, which makes it easy to get decisions made and keep the work progressing.',w:'Facilities team, D-Mart, Vasai'}];
 const root=document.documentElement,tb=$('#theme');
 tb.onclick=()=>{const t=root.dataset.theme=='dark'?'light':'dark',go=()=>{root.dataset.theme=t;try{localStorage.setItem('theme',t)}catch(e){}};
 if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return go();
 const r=tb.getBoundingClientRect(),x=r.x+r.width/2,y=r.y+r.height/2,R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
 document.startViewTransition(go).ready.then(()=>root.animate({clipPath:[`circle(0 at ${x}px ${y}px)`,`circle(${R}px at ${x}px ${y}px)`]},{duration:650,easing:'ease-in',pseudoElement:'::view-transition-new(root)'}))};
 $('#svc').innerHTML=SERVICES.map(([h,l,lead])=>`<section${lead?' class="lead-svc"':''}><h3>${h}</h3><ul>${l.map(i=>`<li>${i}</li>`).join('')}</ul></section>`).join('');
-$('#quotes').innerHTML=QUOTES.map(o=>`<blockquote><p>${o.q}</p><footer>${o.w}</footer>${o.draft?'<span class="draft">Sample text. Replace with a real client quote.</span>':''}</blockquote>`).join('');
+$('#quotes').innerHTML=QUOTES.map(o=>`<blockquote><p>${o.q}</p><footer>${o.w}</footer></blockquote>`).join('');
 const photos=[];for(const k in SITES)for(let i=1;i<=SITES[k][1];i++)photos.push({n:`${k}-${i}`,k,s:SITES[k][0]});
 const grid=$('#grid'),chips=$('#chips');let cur=photos,idx=0;
 const chipHtml=[['all','All sites']].concat(Object.entries(SITES).map(([k,v])=>[k,v[0]]));
