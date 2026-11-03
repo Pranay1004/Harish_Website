@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vaishnavi Construction | Repair, waterproofing and RCC contractors, Navi Mumbai</title>
+<meta name="description" content="Owner-led contractor with 25 years on site: structural repair, waterproofing, painting, interiors and RCC construction for hospitality and private clients.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f5f6;--surface:#fff;--text:#16202c;--muted:#55616f;--line:#dcdfe3;
+  --ink:#101a26;--ink2:#17263a;--accent:#e8681f;--accent-d:#c9540f;--on-ink:#eef1f4;--on-ink-m:#9fadbd;
+  --head:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"Public Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c141e;--surface:#142030;--text:#e9edf2;--muted:#9aa8b8;--line:#243448;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0c141e;--surface:#142030;--text:#e9edf2;--muted:#9aa8b8;--line:#243448;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:calc(76px + env(safe-area-inset-top,0px))}
+body{background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+h1,h2,h3{font-family:var(--head);font-weight:600;line-height:1.02;letter-spacing:.005em}
+h2{font-size:clamp(2.2rem,5vw,3.6rem);max-width:16ch}
+h3{font-size:1.5rem;line-height:1.15}
+p.lead{color:var(--muted);max-width:58ch;margin-top:18px;font-size:1.06rem}
+section{padding:clamp(72px,10vw,128px) 0}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:6px;font-weight:600;text-decoration:none;border:2px solid transparent;transition:background .25s,transform .25s,border-color .25s;cursor:pointer;font-family:var(--body);font-size:1rem}
+.btn-a{background:var(--accent);color:#fff}.btn-a:hover{background:var(--accent-d);transform:translateY(-2px)}
+.btn-o{border-color:rgba(255,255,255,.35);color:#fff}.btn-o:hover{border-color:#fff;transform:translateY(-2px)}
+
+/* nav */
+header{position:fixed;inset:0 0 auto;z-index:50;padding-top:env(safe-area-inset-top,0px);transition:background .3s,box-shadow .3s}
+header.solid{background:rgba(16,26,38,.94);backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(255,255,255,.08)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px;color:#fff}
+.logo{font-family:var(--head);font-weight:700;font-size:1.5rem;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{width:30px;height:30px;background:var(--accent);border-radius:5px;display:grid;place-items:center;font-style:normal;font-size:1.1rem}
+.links{display:flex;gap:30px;align-items:center}
+.links a{text-decoration:none;font-size:.95rem;font-weight:500;opacity:.85;transition:opacity .2s}
+.links a:hover{opacity:1}
+.links .btn{padding:10px 18px;opacity:1}
+.burger{display:none;background:none;border:0;color:#fff;padding:10px;cursor:pointer}
+.burger span{display:block;width:24px;height:2px;background:currentColor;margin:5px 0;transition:transform .3s,opacity .3s}
+@media(max-width:860px){
+  .burger{display:block}
+  .links{position:fixed;inset:72px 0 auto;background:var(--ink);flex-direction:column;gap:0;padding:8px 20px 24px;transform:translateY(-130%);transition:transform .4s cubic-bezier(.2,.7,.2,1);align-items:stretch;top:calc(72px + env(safe-area-inset-top,0px))}
+  .links.open{transform:none}
+  .links a{padding:15px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+  .links .btn{margin-top:16px;justify-content:center}
+  .burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .burger.open span:nth-child(2){opacity:0}
+  .burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+}
+
+/* hero */
+.hero{background:var(--ink);color:var(--on-ink);min-height:100svh;display:flex;align-items:center;position:relative;overflow:hidden;padding:140px 0 90px}
+.bricks{position:absolute;right:-4%;bottom:0;width:min(640px,62%);display:flex;flex-direction:column-reverse;gap:6px;opacity:.9;pointer-events:none;mask-image:linear-gradient(to top,#000 40%,transparent 100%);-webkit-mask-image:linear-gradient(to top,#000 40%,transparent 100%)}
+.row{display:flex;gap:6px}.row:nth-child(even){margin-left:-38px}
+.row b{flex:0 0 76px;height:30px;border-radius:2px;background:#22344b;opacity:0;transform:translateY(-14px)}
+.row b.hot{background:var(--accent)}
+.bricks.go .row b{animation:lay .55s cubic-bezier(.2,.8,.3,1) forwards;animation-delay:calc(var(--r)*110ms + var(--c)*18ms)}
+@keyframes lay{to{opacity:1;transform:none}}
+.hero .wrap{position:relative}
+.hero h1{font-size:clamp(3.2rem,9vw,7rem);max-width:12ch;line-height:.95}
+.hero p{max-width:50ch;margin-top:26px;font-size:1.15rem;color:var(--on-ink-m)}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:38px}
+.hero .meta{margin-top:56px;color:var(--on-ink-m);font-size:.92rem}
+@media(max-width:700px){.bricks{width:100%;opacity:.35}}
+
+/* proof strip */
+.proof{background:var(--ink2);color:var(--on-ink);padding:0}
+.proof .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:38px 24px;border-left:1px solid rgba(255,255,255,.1)}
+.stat:first-child{border-left:0;padding-left:0}
+.stat strong{display:block;font-family:var(--head);font-size:3.2rem;font-weight:600;line-height:1}
+.stat span{color:var(--on-ink-m);font-size:.95rem}
+@media(max-width:760px){.proof .wrap{grid-template-columns:1fr 1fr}.stat:nth-child(3){border-left:0;padding-left:0}.stat{border-top:1px solid rgba(255,255,255,.1)}}
+
+/* services */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:44px 0 28px}
+.tab{background:none;border:1px solid var(--line);color:var(--text);padding:11px 20px;border-radius:999px;font:500 .95rem var(--body);cursor:pointer;transition:all .25s}
+.tab:hover{border-color:var(--accent)}
+.tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+:root[data-theme="dark"] .tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent)}
+.panel{display:none;grid-template-columns:1fr 1.2fr;gap:48px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:clamp(26px,4vw,52px)}
+.panel.on{display:grid;animation:fade .45s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+.panel p{color:var(--muted);margin-top:14px}
+.panel ul{list-style:none;columns:2;column-gap:28px;padding:0}
+.panel li{padding:10px 0 10px 22px;border-bottom:1px solid var(--line);position:relative;break-inside:avoid;font-size:.98rem}
+.panel li::before{content:"";position:absolute;left:0;top:19px;width:9px;height:9px;background:var(--accent);border-radius:2px}
+@media(max-width:820px){.panel.on{grid-template-columns:1fr;gap:24px}.panel ul{columns:1}}
+
+/* process */
+.process{background:var(--ink);color:var(--on-ink)}
+.process h2{color:#fff}
+.steps{margin-top:56px;display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:relative}
+.step{padding:0 22px 0 0;position:relative}
+.step::before{content:"";display:block;height:3px;background:rgba(255,255,255,.14);margin-bottom:26px;position:relative}
+.step::after{content:"";position:absolute;left:0;top:0;height:3px;width:0;background:var(--accent);transition:width .9s cubic-bezier(.3,.7,.2,1);transition-delay:calc(var(--i)*.18s)}
+.steps.in .step::after{width:100%}
+.step em{font:600 1.1rem var(--head);font-style:normal;color:var(--accent)}
+.step h3{margin:6px 0 10px;color:#fff}
+.step p{color:var(--on-ink-m);font-size:.95rem}
+@media(max-width:860px){.steps{grid-template-columns:1fr;gap:34px}.step{padding:0}}
+
+/* work */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:52px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:30px;display:flex;flex-direction:column;gap:10px;transition:transform .3s,border-color .3s}
+.card:hover{transform:translateY(-4px);border-color:var(--accent)}
+.card small{color:var(--accent-d);font-weight:600;font-size:.88rem}
+:root[data-theme="dark"] .card small{color:var(--accent)}
+.card p{color:var(--muted);font-size:.96rem}
+.tag{margin-top:auto;padding-top:14px;font-size:.88rem;font-weight:600;display:flex;align-items:center;gap:8px}
+.tag::before{content:"";width:8px;height:8px;border-radius:50%;background:#8a97a5}
+.tag.live::before{background:#2fa66a;box-shadow:0 0 0 0 rgba(47,166,106,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(47,166,106,0)}100%{box-shadow:0 0 0 0 rgba(47,166,106,0)}}
+@media(max-width:900px){.grid{grid-template-columns:1fr 1fr}}@media(max-width:600px){.grid{grid-template-columns:1fr}}
+.brands{margin-top:56px;padding-top:30px;border-top:1px solid var(--line);color:var(--muted);font-size:.95rem}
+.brands p{margin-bottom:12px;color:var(--text);font-weight:600}
+.brands span{display:inline-block;margin:0 22px 8px 0}
+
+/* why */
+.why{background:var(--surface);border-block:1px solid var(--line)}
+.whygrid{display:grid;grid-template-columns:1fr 1.3fr;gap:70px;align-items:start}
+.reasons{display:grid;gap:0}
+.reasons div{padding:24px 0;border-bottom:1px solid var(--line)}
+.reasons div:first-child{padding-top:0}
+.reasons p{color:var(--muted);margin-top:6px;font-size:.98rem}
+@media(max-width:860px){.whygrid{grid-template-columns:1fr;gap:40px}}
+
+/* contact */
+.contact{background:var(--ink);color:var(--on-ink)}
+.contact h2{color:#fff}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:64px}
+.info{margin-top:34px;display:grid;gap:20px}
+.info small{display:block;color:var(--on-ink-m);font-size:.88rem}
+.info a,.info div{font-size:1.08rem;text-decoration:none}
+.info a:hover{color:var(--accent)}
+form{background:var(--ink2);padding:clamp(24px,4vw,40px);border-radius:10px;display:grid;gap:18px;border:1px solid rgba(255,255,255,.08)}
+label{display:grid;gap:7px;font-size:.92rem;color:var(--on-ink-m)}
+input,select,textarea{font:inherit;color:#fff;background:#0d1622;border:1px solid #2b3d54;border-radius:6px;padding:13px 14px;width:100%;transition:border-color .2s}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);outline:0}
+textarea{min-height:110px;resize:vertical}
+.note{font-size:.85rem;color:var(--on-ink-m)}
+@media(max-width:860px){.cgrid{grid-template-columns:1fr;gap:44px}}
+
+footer{background:#0a121b;color:var(--on-ink-m);padding:34px 0;font-size:.9rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv,.row b{opacity:1!important;transform:none!important}.step::after{width:100%}}
+
+/* v4 premium light presentation */
+:root{--bg:#f7f5f0;--surface:#fffdf9;--text:#17202b;--muted:#68717c;--line:#dedbd2;--ink:#17202b;--ink2:#243448;--accent:#b8873e;--accent-d:#95682a;color-scheme:light}
+body{background:var(--bg);background-image:radial-gradient(circle at 8% 12%,rgba(184,135,62,.13),transparent 28rem),radial-gradient(circle at 92% 38%,rgba(44,76,108,.1),transparent 30rem)}
+header.solid{background:rgba(247,245,240,.9);box-shadow:0 10px 35px rgba(30,40,50,.12);color:var(--ink)}
+header.solid .nav{color:var(--ink)}
+.hero{background:linear-gradient(115deg,#17202b 0%,#263d55 58%,#5f4b32 140%);box-shadow:inset 0 -1px rgba(255,255,255,.1)}
+.hero:after{content:"";position:absolute;inset:auto -10% -55% 40%;height:90%;border-radius:50%;background:radial-gradient(circle,rgba(212,169,91,.22),transparent 65%);pointer-events:none}
+.hero .wrap{z-index:1}.hero h1{letter-spacing:-.02em}.hero p{color:#d8e0e8}
+.btn-a{background:linear-gradient(135deg,#d9b36b,#a97831);box-shadow:0 10px 24px rgba(169,120,49,.24)}
+.btn-a:hover{background:linear-gradient(135deg,#e1bf7b,#a97831)}
+.proof{background:#20364c}.stat{border-color:rgba(255,255,255,.14)}
+.tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink)}
+.panel,.card,form{box-shadow:0 18px 50px rgba(34,45,56,.08);border-color:rgba(184,135,62,.25)}
+.card{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s}
+.card:hover{transform:translateY(-8px);box-shadow:0 24px 60px rgba(34,45,56,.14);border-color:var(--accent)}
+.brands{border-top-color:var(--line)}
+.why{background:#eee9df}.contact{background:#17202b}
+.contact h2{color:#fff}.contact .info div{border-color:rgba(255,255,255,.16)}
+footer{background:#101820}
+.portfolio-link{font-size:.82rem!important;letter-spacing:.08em;text-transform:uppercase;opacity:.65!important}
+@media(max-width:860px){.portfolio-link{display:none!important}}
+</style>
+</head>
+<body>
+
+<header id="hd">
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="Vaishnavi Construction home"><i>V</i>Vaishnavi Construction</a>
+    <button class="burger" id="bg" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="links" id="lk">
+      <a href="#services">Services</a><a href="#process">How we work</a><a href="#work">Projects</a><a href="#why">Why us</a><a class="portfolio-link" href="../index.html">All versions</a>
+      <a class="btn btn-a" href="#contact">Request a quote</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="bricks" id="bricks" aria-hidden="true"></div>
+  <div class="wrap">
+    <h1>We repair what time wears down, and build what lasts.</h1>
+    <p>Structural repair, waterproofing, painting, interiors and RCC construction from one owner-led team. 25 years on site, trusted by Taj, Boutique Hotels India and 7 Apple.</p>
+    <div class="cta">
+      <a class="btn btn-a" href="#contact">Request a site visit</a>
+      <a class="btn btn-o" href="#work">See our projects</a>
+    </div>
+    <p class="meta">Based in Sanpada, Navi Mumbai. Working across Maharashtra and beyond.</p>
+  </div>
+</section>
+
+<div class="proof"><div class="wrap">
+  <div class="stat"><strong data-n="25" data-s="+">0</strong><span>years of hands-on experience</span></div>
+  <div class="stat"><strong data-n="200" data-s="">0</strong><span>skilled workers</span></div>
+  <div class="stat"><strong data-n="10" data-s="">0</strong><span>engineers and supervisors</span></div>
+  <div class="stat"><strong data-n="2" data-s="">0</strong><span>live hospitality projects</span></div>
+</div></div>
+
+<section id="services">
+  <div class="wrap">
+    <h2 class="rv">One contractor from first repair to final coat</h2>
+    <p class="lead rv">Most buildings need more than one trade. We handle the whole scope, so you deal with one team and one point of accountability.</p>
+    <div class="tabs rv" role="tablist" aria-label="Service categories" id="tabs"></div>
+    <div id="panels" class="rv"></div>
+  </div>
+</section>
+
+<section class="process" id="process">
+  <div class="wrap">
+    <h2 class="rv">A site-tested process, built over 25 years</h2>
+    <div class="steps" id="steps">
+      <div class="step" style="--i:0"><em>Step 1</em><h3>Site assessment</h3><p>We study the scope, structural needs and your expectations before work begins.</p></div>
+      <div class="step" style="--i:1"><em>Step 2</em><h3>Planning and materials</h3><p>Manpower, materials and schedules are organised to keep the project on track.</p></div>
+      <div class="step" style="--i:2"><em>Step 3</em><h3>Foundation and structure</h3><p>RCC and repair work executed with strict attention to strength, alignment and safety.</p></div>
+      <div class="step" style="--i:3"><em>Step 4</em><h3>Internal and finishing work</h3><p>Interior works, coatings and repairs carried out for a quality finish.</p></div>
+      <div class="step" style="--i:4"><em>Step 5</em><h3>Quality check and handover</h3><p>Final inspection to confirm the work meets our standard and yours.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <h2 class="rv">Hospitality and commercial sites we have delivered</h2>
+    <div class="grid">
+      <article class="card rv"><small>RCC construction</small><h3>Taj Hotel, Alibag: Banquet</h3><p>Structural RCC work including foundations, columns, beams and slabs for the Taj banquet.</p><span class="tag live">Ongoing</span></article>
+      <article class="card rv"><small>Civil work and painting</small><h3>Boutique Hotels India Pvt. Ltd.</h3><p>Civil work and painting at Ballupura Farms, Village Jamdoli, Agra Road.</p><span class="tag live">Ongoing</span></article>
+      <article class="card rv"><small>Interior work and civil painting</small><h3>7 Apple Resort</h3><p>Interior finishing and civil painting for the 7 Apple hospitality group.</p><span class="tag">Completed</span></article>
+      <article class="card rv"><small>Interior work and civil painting</small><h3>Amoravida Resort</h3><p>Interior work and painting for a multi-storey resort property.</p><span class="tag">Completed</span></article>
+      <article class="card rv"><small>Roof waterproofing</small><h3>D-Mart, Vasai</h3><p>Brick bat roof waterproofing treatment with water-ponding tests documented on site.</p><span class="tag">Site photos available</span></article>
+      <article class="card rv"><small>Roof waterproofing</small><h3>Radisson Blue Hotel, Alibaug</h3><p>Terrace waterproofing with flood testing across the roof area.</p><span class="tag">Site photos available</span></article>
+    </div>
+    <div class="brands rv">
+      <p>Brands we work with</p>
+      <span>Asian Paints</span><span>Berger</span><span>BASF</span><span>Sika</span><span>Fosroc</span><span>Dr. Fixit</span><span>Jotun</span><span>Astral</span><span>Finolex</span><span>Roff</span><span>Atul</span><span>Sunanda</span>
+    </div>
+  </div>
+</section>
+
+<section class="why" id="why">
+  <div class="wrap whygrid">
+    <div><h2 class="rv">The owner is on site, not just on the invoice</h2><p class="lead rv">Proprietor Bhanudas Jawade personally oversees every project, which is why quality and accountability do not get lost between the contract and the handover.</p></div>
+    <div class="reasons">
+      <div class="rv"><h3>Repair knowledge that makes our new construction better</h3><p>23 years restoring buildings shows us how structures age and fail. We apply that to the 3 years of RCC work we now deliver.</p></div>
+      <div class="rv"><h3>Enough people to finish on schedule</h3><p>200 skilled workers and 10 engineers and supervisors keep every active site staffed and supervised.</p></div>
+      <div class="rv"><h3>Trusted by hospitality brands</h3><p>Taj, Boutique Hotels India and 7 Apple rely on us for work that has to be right before guests arrive.</p></div>
+      <div class="rv"><h3>Registered and tax compliant</h3><p>GST-registered proprietorship since 6 November 2017. GSTIN 27AKVPJ5575E1ZM.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap cgrid">
+    <div>
+      <h2 class="rv">Tell us about your site</h2>
+      <p class="lead rv" style="color:var(--on-ink-m)">Share the scope and location. We will arrange a site visit and send a clear estimate.</p>
+      <div class="info rv">
+        <div><small>Call Bhanudas Jawade</small><a href="tel:+919833035703">+91 98330 35703</a></div>
+        <div><small>Email</small><a href="mailto:vaishnaviconstruction586@gmail.com">vaishnaviconstruction586@gmail.com</a></div>
+        <div><small>Office</small>2nd Floor, B Wing, Flat No. 107, Pushpanjali Apartment, Plot No. 406/407, Sector-5, Sanpada, Navi Mumbai 400705</div>
+      </div>
+    </div>
+    <form id="qf" class="rv">
+      <label>Your name<input name="n" required autocomplete="name"></label>
+      <label>Phone<input name="p" type="tel" required autocomplete="tel"></label>
+      <label>What do you need?
+        <select name="s"><option>Structural repair</option><option>Waterproofing</option><option>Painting and coatings</option><option>Interior and flooring</option><option>Plumbing</option><option>RCC construction</option><option>Not sure yet</option></select>
+      </label>
+      <label>Site location and details<textarea name="d" required></textarea></label>
+      <button class="btn btn-a" type="submit" style="justify-content:center">Send enquiry on WhatsApp</button>
+      <p class="note">WhatsApp will open with your enquiry ready to send.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>&copy; <span id="yr"></span> Vaishnavi Construction. From foundation to finish, excellence in every brick.</span><span>GSTIN 27AKVPJ5575E1ZM</span></div></footer>
+
+<script>
+(function(){
+  var S=[
+    ["Repair and restoration","Restore and reinforce existing buildings, extending the life and safety of the structure.",["Structural repairs","Re-plastering","Jacketing (epoxy and polymer)","Micro concrete","Steel reinforcement","Corrosion treatment","Pneumatic guniting","Sand blasting","Expansion and separation joint treatment","Coping treatment","Ferrocement chajja","Structural auditing"]],
+    ["Waterproofing","Treatments matched to the surface, from terraces and tanks to basements.",["Crystalline waterproofing","Membrane and APP membrane","Brick bat waterproofing","Mangalorean tile treatment","Water tank interior","Basement waterproofing","Overhead waterproofing","Injection grouting (epoxy and polymer)","Anti-shrinkage crack filling","Chemical and external coatings"]],
+    ["Painting and coatings","Interior and exterior finishes for hospitality, residential and industrial surfaces.",["External and interior painting","Plastic, luster, velvet and texture finishes","Metallic paint","Plaster of Paris and gypsum","Synthetic plaster coating","Anti-algae and anti-fungal coating","UV reflective coating","Epoxy floor coating","Floor and road marking paint","Anti-corrosive coating"]],
+    ["Interiors and flooring","Complete internal building work within finished structures.",["Wall and floor tiling","Anti-slip tiling","Chequered tiles","Staircase and passage flooring","Interlocking paver blocks","Rubber flooring","Lobby renovation","Wall art","Fabrication works","Beautification work"]],
+    ["Plumbing","Line work and repairs for buildings, internal and external.",["Drainage line work","Delivery line work","Looping line work","Gutter line repair","Chamber line repair","A/C drainage line work","Internal and external plumbing"]],
+    ["RCC construction","Reinforced cement concrete work from groundwork to handover.",["Foundations","Columns and beams","Slabs","Concrete work","Brick work","R.C.C. grill work","Project management and estimation"]]
+  ];
+  var tabs=document.getElementById("tabs"),panels=document.getElementById("panels");
+  S.forEach(function(s,i){
+    var b=document.createElement("button");b.className="tab";b.role="tab";b.id="t"+i;b.textContent=s[0];
+    b.setAttribute("aria-selected",i==0);b.setAttribute("aria-controls","p"+i);tabs.appendChild(b);
+    var p=document.createElement("div");p.className="panel"+(i==0?" on":"");p.id="p"+i;p.setAttribute("role","tabpanel");p.setAttribute("aria-labelledby","t"+i);
+    p.innerHTML="<div><h3>"+s[0]+"</h3><p>"+s[1]+"</p></div><ul>"+s[2].map(function(x){return"<li>"+x+"</li>"}).join("")+"</ul>";
+    panels.appendChild(p);
+    b.onclick=function(){
+      tabs.querySelectorAll(".tab").forEach(function(t,j){t.setAttribute("aria-selected",j==i);panels.children[j].classList.toggle("on",j==i)});
+    };
+  });
+
+  var br=document.getElementById("bricks"),R=9,C=9,h="";
+  for(var r=0;r<R;r++){h+='<div class="row">';for(var c=0;c<C;c++){h+='<b style="--r:'+r+';--c:'+c+'"'+((r*7+c*3)%23==0?' class="hot"':"")+'></b>'}h+="</div>"}
+  br.innerHTML=h;requestAnimationFrame(function(){br.classList.add("go")});
+
+  var hd=document.getElementById("hd");
+  function sc(){hd.classList.toggle("solid",window.scrollY>40)}sc();addEventListener("scroll",sc,{passive:true});
+  var bg=document.getElementById("bg"),lk=document.getElementById("lk");
+  function tg(o){lk.classList.toggle("open",o);bg.classList.toggle("open",o);bg.setAttribute("aria-expanded",o)}
+  bg.onclick=function(){tg(!lk.classList.contains("open"))};
+  lk.querySelectorAll("a").forEach(function(a){a.onclick=function(){tg(false)}});
+
+  var reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  function count(el){
+    var n=+el.dataset.n,s=el.dataset.s,t0=null;
+    if(reduce){el.textContent=n+s;return}
+    (function f(t){t0=t0||t;var k=Math.min((t-t0)/1400,1),e=1-Math.pow(1-k,3);el.textContent=Math.round(n*e)+s;if(k<1)requestAnimationFrame(f)})(performance.now());
+  }
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(!e.isIntersecting)return;
+    e.target.classList.add("in");
+    e.target.querySelectorAll&&e.target.querySelectorAll("[data-n]").forEach(count);
+    io.unobserve(e.target);
+  })},{threshold:.15});
+  document.querySelectorAll(".rv,#steps,.proof").forEach(function(el){io.observe(el)});
+  document.querySelectorAll(".rv").forEach(function(el,i){el.style.transitionDelay=(i%3)*80+"ms"});
+
+  document.getElementById("yr").textContent=new Date().getFullYear();
+  document.getElementById("qf").onsubmit=function(e){
+    e.preventDefault();var f=e.target;
+    var body="Name: "+f.n.value+"\nPhone: "+f.p.value+"\nService: "+f.s.value+"\n\n"+f.d.value;
+    window.open("https://wa.me/919833035703?text="+encodeURIComponent("Hello, I am enquiring about "+f.s.value+".\n\n"+body),"_blank","noopener");
+  };
+})();
+</script>
+</body>
+</html>
