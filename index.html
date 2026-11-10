@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
-<link rel="preload" as="image" href="images/ta-1.jpeg">
+<link rel="preload" as="image" href="images/vt-1.jpeg">
 <style>
 /* ============================================================
    TOKENS
@@ -72,12 +72,6 @@ a,button{-webkit-tap-highlight-color:transparent}
 .wrap{width:min(1180px,100% - 32px);margin-inline:auto}
 .sec{padding:clamp(46px,6vw,78px) 0}
 .sub{max-width:60ch;color:var(--mut);margin:12px 0 26px;font-size:1.02rem}
-.eyebrow{
-  display:inline-flex;align-items:center;gap:8px;margin-bottom:18px;
-  font-size:.76rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--y2)
-}
-.eyebrow:before{content:'';width:26px;height:2px;background:var(--y);border-radius:2px}
-.sec-c h2,.sec-c .sub{margin-inline:auto;text-align:center}
 
 /* ============================================================
    BUTTONS / CHIPS / ICONS
@@ -143,13 +137,14 @@ nav a:hover{text-decoration:underline;text-decoration-color:var(--y);text-decora
    HERO
    ============================================================ */
 .hero{
-  display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,4.5vw,58px);
+  display:grid;grid-template-columns:1.12fr .88fr;gap:clamp(28px,4.5vw,58px);
   align-items:center;padding:clamp(34px,5.5vw,68px) 0 clamp(30px,4.5vw,52px)
 }
-.lead{font-size:1.12rem;max-width:50ch;color:var(--mut);margin:20px 0 26px}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin:0}
+.lead{font-size:1.12rem;max-width:52ch;color:var(--mut);margin:22px 0 0}
+.lead+.lead{margin-top:16px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 0}
 .hero-img{margin:0;position:relative}
-.hero-img img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r)}
+.hero-img img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 32%;border-radius:var(--r)}
 figcaption{font-size:.85rem;color:var(--mut);margin-top:10px}
 .hero-trust{
   list-style:none;display:flex;flex-wrap:wrap;gap:8px 22px;margin:26px 0 0;padding:0;
@@ -171,7 +166,7 @@ figcaption{font-size:.85rem;color:var(--mut);margin-top:10px}
 .facts{background:linear-gradient(135deg,#14285C,#0A1530);color:#fff}
 .facts-grid{
   display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.9fr);
-  gap:26px 30px;margin:0;padding:clamp(30px,4vw,42px) 0;align-items:center;text-align:center
+  gap:26px 30px;margin-block:0;padding:clamp(30px,4vw,42px) 0;align-items:center;text-align:center
 }
 .facts-grid>div{
   display:flex;flex-direction:column;align-items:center;justify-content:center;
@@ -191,84 +186,33 @@ figcaption{font-size:.85rem;color:var(--mut);margin-top:10px}
 }
 
 /* ============================================================
-   SERVICE WHEEL  (square frame + hexagon + rectangular hub)
+   SERVICES (restored card grid)
    ============================================================ */
-.wheel-wrap{position:relative;max-width:640px;margin:0 auto;padding:6px}
-.wheel{position:relative;width:100%;aspect-ratio:1;overflow:clip;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
-.wheel-wrap.expl .wheel{transform:scale(.94)}
-.wheel-frame{
-  position:absolute;inset:4%;border:1px dashed var(--ln);border-radius:22px;pointer-events:none
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.svc section{
+  background:var(--sf);border:1px solid var(--ln);border-radius:var(--r);
+  padding:24px 24px 20px;box-shadow:var(--sh);border-top:3px solid var(--ink);
+  transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s ease,border-color .3s ease
 }
-.wheel-hex{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
-.wheel-hex polygon{fill:none;stroke:var(--ln);stroke-width:.7;vector-effect:non-scaling-stroke}
-.arm{position:absolute;inset:0;transform:rotate(var(--a));pointer-events:none}
-.arm:before{
-  content:'';position:absolute;left:50%;top:50%;width:2px;height:42%;
-  transform:translate(-50%,-100%);border-radius:2px;
-  background:linear-gradient(to top,var(--ln),transparent)
+.svc section:hover{transform:translateY(-6px);box-shadow:0 24px 46px rgba(20,40,92,.15);border-top-color:var(--y)}
+.svc section h3{margin-bottom:12px}
+.svc ul{list-style:none;margin:12px 0 0;padding:0;color:var(--mut)}
+.svc li{
+  padding:7px 0 7px 18px;border-bottom:1px solid var(--ln);position:relative;
+  font-size:.94rem;transition:color .22s ease,padding-left .22s ease
 }
-.arm.on:before{background:linear-gradient(to top,var(--y),transparent)}
-.wnode{
-  position:absolute;left:50%;top:8%;transform:translate(-50%,-50%) rotate(calc(var(--a)*-1));
-  pointer-events:auto;cursor:pointer;
-  display:inline-flex;align-items:center;justify-content:center;
-  min-height:44px;padding:10px 15px;max-width:38%;
-  background:var(--sf);border:1px solid var(--ln);border-radius:99px;
-  font:700 .88rem/1.2 Archivo;font-variation-settings:'wdth' 88;
-  color:var(--ink);text-align:center;box-shadow:var(--sh);
-  transition:transform .22s ease,background .22s ease,color .22s ease,border-color .22s ease
-}
-.wnode:hover,.wnode:focus-visible{transform:translate(-50%,-50%) rotate(calc(var(--a)*-1)) translateY(-3px);border-color:var(--y)}
-.wnode[aria-expanded=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.wnode.lead{border-color:var(--y);box-shadow:0 10px 26px rgba(201,152,63,.28)}
-.hub{
-  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
-  width:46%;min-height:30%;padding:16px 14px;
-  background:var(--sf);border:1px solid var(--ln);border-radius:14px;
-  box-shadow:var(--sh);display:flex;flex-direction:column;align-items:center;
-  justify-content:center;gap:5px;text-align:center;pointer-events:none
-}
-.hub-k{font-size:.66rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
-.hub-t{font:800 clamp(.95rem,2.4vw,1.32rem)/1.15 Archivo;font-variation-settings:'wdth' 78;color:var(--ink)}
-.hub-c{font-size:.76rem;color:var(--mut)}
-[data-theme=dark] .hub-t{color:var(--ink)}
-
-/* explode panel */
-.xpl{
-  position:absolute;inset:-3%;z-index:8;display:grid;place-items:center;
-  background:color-mix(in srgb,var(--bg) 84%,transparent);
-  border-radius:20px;opacity:0;visibility:hidden;transition:opacity .26s ease,visibility .26s ease
-}
-.xpl.on{opacity:1;visibility:visible}
-.xpl-card{
-  width:min(560px,100%);max-height:min(74vh,540px);overflow:auto;
-  -webkit-overflow-scrolling:touch;overscroll-behavior:contain;
-  background:var(--sf);border:1px solid var(--ln);border-radius:18px;
-  padding:24px 24px 22px;box-shadow:0 30px 70px rgba(20,40,92,.24);
-  transform:scale(.88);transition:transform .38s cubic-bezier(.2,.8,.2,1);
-  position:relative
-}
-.xpl.on .xpl-card{transform:none}
-.xpl-k{font-size:.72rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--y2)}
-.xpl-t{font-size:1.5rem;margin:4px 0 16px}
-.xpl-x{
-  position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;
-  border:1px solid var(--ln);background:var(--bg);color:var(--ink);font-size:1.3rem;line-height:1;
-  cursor:pointer;display:grid;place-items:center
-}
-.xpl-l{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:2px 18px}
-.xpl-l li{
-  padding:9px 0 9px 20px;border-bottom:1px solid var(--ln);position:relative;
-  font-size:.93rem;color:var(--mut);animation:xitem .4s cubic-bezier(.2,.8,.2,1) both;
-  animation-delay:calc(var(--i)*34ms + 90ms)
-}
-.xpl-l li:before{content:'';position:absolute;left:0;top:17px;width:8px;height:8px;background:var(--y);border-radius:2px}
-@keyframes xitem{from{opacity:0;transform:translateY(16px) scale(.94)}}
+.svc li:before{content:'';position:absolute;left:0;top:16px;width:7px;height:7px;background:var(--y);border-radius:2px}
+.svc li:hover{color:var(--ink);padding-left:24px}
+.svc section.lead-svc{grid-column:1/-1;border-top:0;border-color:var(--y);padding:clamp(24px,3vw,34px)}
+.svc section.lead-svc h3{font-size:clamp(1.6rem,2.8vw,2.2rem);color:var(--ink)}
+.svc section.lead-svc ul{columns:3;column-gap:34px;margin-top:20px}
+.lead-svc li{break-inside:avoid}
+.mat{margin:26px 0 0;color:var(--mut);font-size:.93rem;max-width:80ch}
 
 /* ============================================================
    WORK GRID
    ============================================================ */
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .grid button{
   display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;
   position:relative;overflow:hidden;border-radius:14px;aspect-ratio:4/3;
@@ -357,8 +301,7 @@ dialog .icon{position:absolute;background:rgba(0,0,0,.55);color:#fff;border-colo
 .kt .w i:nth-child(even){animation-delay:calc(var(--d,0ms) + 120ms)}
 @keyframes ktUp{to{transform:none;opacity:1}}
 /* Reveal uses the independent `translate` property so it composes with (rather than
-   replaces) an element's own transform - the centred hub and the counter-rotated
-   wheel nodes both rely on their own transform. Legacy fallback below. */
+   replaces) an element's own transform. Legacy fallback below. */
 .mo{opacity:0;translate:0 34px;transition:opacity .8s ease,translate .8s cubic-bezier(.2,.8,.2,1);transition-delay:calc(min(var(--i,0),6)*70ms)}
 .mo.in{opacity:1;translate:0 0}
 @supports not (translate:0 0){
@@ -384,20 +327,21 @@ dialog .icon{position:absolute;background:rgba(0,0,0,.55);color:#fff;border-colo
    RESPONSIVE  (tablet / mobile / iPad)
    ============================================================ */
 @media(max-width:1080px){
-  .xpl-l{grid-template-columns:1fr}
+  .svc{grid-template-columns:repeat(2,1fr)}
+  .svc section.lead-svc ul{columns:2}
 }
 @media(max-width:900px){
   :root{--hdrh:60px}
   .hero{grid-template-columns:1fr;gap:26px}
   .hero-img{order:-1}
-  .hero-img img{aspect-ratio:16/9}
+  .hero-img img{aspect-ratio:16/9;object-position:center 30%}
   .facts-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
   .facts-grid>div+div:before{display:none}
   .facts-grid>div:last-child{grid-column:1/-1;max-width:520px;margin-inline:auto}
   .steps{grid-template-columns:repeat(2,1fr)}
   .quotes{grid-template-columns:1fr}
   .split{grid-template-columns:1fr}
-  .wheel-wrap{max-width:520px}
+  .grid{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:760px){
   nav{
@@ -418,18 +362,10 @@ dialog .icon{position:absolute;background:rgba(0,0,0,.55);color:#fff;border-colo
   .steps{grid-template-columns:1fr}
   .facts-grid{grid-template-columns:1fr;gap:22px}
   .facts-grid>div:last-child{grid-column:auto}
-  .wnode{font-size:.78rem;padding:9px 11px;max-width:34%}
-  .hub{width:50%;min-height:28%;padding:12px 10px}
-  .hub-t{font-size:.92rem}
-  .hub-k{font-size:.6rem}
-  .hub-c{font-size:.68rem}
-  .wheel-wrap{max-width:400px}
-  .xpl-l li{font-size:.9rem}
-}
-@media(max-width:420px){
-  .wheel-wrap{max-width:340px}
-  .wnode{max-width:32%;font-size:.72rem;padding:8px 9px}
-  .hub-t{font-size:.84rem}
+  .svc{grid-template-columns:1fr;gap:16px}
+  .svc section.lead-svc ul{columns:1}
+  .grid{grid-template-columns:1fr}
+  .grid button{aspect-ratio:16/9}
 }
 </style>
 </head>
@@ -455,9 +391,9 @@ dialog .icon{position:absolute;background:rgba(0,0,0,.55);color:#fff;border-colo
   <!-- ============ HERO ============ -->
   <section class="hero wrap">
     <div class="hero-copy">
-      <p class="eyebrow">Sanpada, Navi Mumbai · Owner-led since day one</p>
       <h1>Waterproofing, structural repair and RCC work that holds up.</h1>
-      <p class="lead">Led by proprietor Bhanudas Pandurang Jawade, Vaishnavi Construction delivers dependable repair, interior, waterproofing and RCC work for hotels, retail properties and homes across Maharashtra.</p>
+      <p class="lead">Vaishnavi Construction has spent 25 years on the parts of a building nobody photographs — the terrace that ponds every monsoon, the column that spalled, the beam that cracked. We repair, strengthen, finish and rebuild them for hotels, retail chains and homes across Maharashtra.</p>
+      <p class="lead">Led by proprietor Bhanudas Pandurang Jawade, every site is run by our own team of 200 skilled workers and 10 engineers and supervisors, so the person who inspects the work is the same person who signs it off.</p>
       <p class="cta"><a class="btn" href="#contact">Request a site visit</a><a class="btn ghost" href="#work">See site photos</a></p>
       <ul class="hero-trust">
         <li>25 years on site</li><li>200 skilled workers</li><li>10 engineers &amp; supervisors</li>
@@ -465,10 +401,10 @@ dialog .icon{position:absolute;background:rgba(0,0,0,.55);color:#fff;border-colo
     </div>
     <figure class="hero-img">
       <div class="frame">
-        <img src="images/ta-1.jpeg" alt="RCC and plaster work at Taj Hotel, Alibaug" fetchpriority="high" decoding="async">
+        <img src="images/vt-1.jpeg" alt="Civil construction and painting work at Vivanta Navi Mumbai, Turbhe" fetchpriority="high" decoding="async">
         <div class="badge"><b>25 years</b>repairing and building across Maharashtra</div>
       </div>
-      <figcaption>RCC and plaster work, Taj Hotel, Alibaug</figcaption>
+      <figcaption>Civil construction and painting work, Vivanta Navi Mumbai, Turbhe</figcaption>
     </figure>
   </section>
 
@@ -482,30 +418,13 @@ dialog .icon{position:absolute;background:rgba(0,0,0,.55);color:#fff;border-colo
     </dl>
   </section>
 
-  <!-- ============ SERVICES (square wheel) ============ -->
-  <section id="services" class="wrap sec sec-c">
+  <!-- ============ SERVICES ============ -->
+  <section id="services" class="wrap sec">
     <h2>Professional repair, interior and RCC services</h2>
-    <p class="sub">Six disciplines, one accountable team. Select any block to open the full treatment list.</p>
-    <div class="wheel-wrap" id="wheelWrap">
-      <div class="wheel" id="wheel">
-        <div class="wheel-frame" aria-hidden="true"></div>
-        <svg class="wheel-hex" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,8 92,29 92,71 50,92 8,71 8,29"/></svg>
-        <div class="hub" aria-live="polite">
-          <span class="hub-k">Our disciplines</span>
-          <span class="hub-t" id="hubT">Choose a block</span>
-          <span class="hub-c" id="hubC">6 disciplines</span>
-        </div>
-      </div>
-      <div class="xpl" id="xpl">
-        <div class="xpl-card" role="dialog" aria-modal="true" aria-labelledby="xplT">
-          <button class="xpl-x" id="xplX" aria-label="Close list">&times;</button>
-          <p class="xpl-k" id="xplK"></p>
-          <h3 class="xpl-t" id="xplT"></h3>
-          <ul class="xpl-l" id="xplL"></ul>
-        </div>
-      </div>
-    </div>
-    <noscript><p style="margin-top:20px;color:var(--mut)">Enable JavaScript to browse the interactive service wheel, or call <a href="tel:+919833035703">+91 98330 35703</a> for the full list.</p></noscript>
+    <p class="sub">From waterproofing and structural repair to interior finishes and RCC construction, we manage every stage with care and accountability.</p>
+    <div id="svc" class="svc"></div>
+    <p class="mat">Materials we apply include Dr. Fixit, Fosroc, Sika, BASF, Asian Paints, Berger, Jotun, Astral, Finolex, Roff, Atul and Sunanda.</p>
+    <noscript><p style="margin-top:20px;color:var(--mut)">Enable JavaScript to browse the service list, or call <a href="tel:+919833035703">+91 98330 35703</a> for the full breakdown.</p></noscript>
   </section>
 
   <!-- ============ WORK ============ -->
@@ -612,7 +531,6 @@ const QUOTES=[
   {q:'The site team communicated clearly, worked neatly and kept the repair process moving with practical engineering support.',w:'Site engineering team, Radisson Blu Hotel, Alibaug'},
   {q:'Mr. Jawade remains directly involved, which makes it easy to get decisions made and keep the work progressing.',w:'Facilities team, D-Mart, Vasai'}
 ];
-const TOTAL=SERVICES.reduce((a,s)=>a+s.i.length,0);
 const img=(n,full)=>'images/'+(full?'':'thumbs/')+n+(full?'.jpeg':'.jpg');
 
 /* ---------- theme ---------- */
@@ -643,49 +561,11 @@ document.addEventListener('click',function(e){
   }
 });
 
-/* ---------- service wheel + explode view ---------- */
-const wheel=$('#wheel'),hubT=$('#hubT'),hubC=$('#hubC'),xpl=$('#xpl'),xplK=$('#xplK'),
-      xplT=$('#xplT'),xplL=$('#xplL'),xplX=$('#xplX'),wrap=$('#wheelWrap');
-const ARMS=SERVICES.map(function(sv,i){
-  return '<div class="arm" style="--a:'+(i*60)+'deg" data-arm="'+i+'">'+
-         '<button class="wnode'+(sv.lead?' lead':'')+'" data-i="'+i+'" aria-haspopup="dialog" aria-expanded="false" aria-controls="xpl">'+
-         '<span>'+sv.s+'</span></button></div>';
+/* ---------- service cards ---------- */
+$('#svc').innerHTML=SERVICES.map(function(sv){
+  return '<section'+(sv.lead?' class="lead-svc"':'')+'><h3>'+sv.n+'</h3><ul>'+
+         sv.i.map(function(t){return '<li>'+t+'</li>'}).join('')+'</ul></section>';
 }).join('');
-wheel.insertAdjacentHTML('afterbegin',ARMS);
-hubC.textContent=SERVICES.length+' disciplines · '+TOTAL+' treatments';
-
-let lastFocus=null;
-function openService(i){
-  const sv=SERVICES[i];
-  lastFocus=document.activeElement;
-  xplK.textContent=sv.s;
-  xplT.textContent=sv.n;
-  xplL.innerHTML=sv.i.map(function(t,n){return '<li style="--i:'+n+'">'+t+'</li>'}).join('');
-  xpl.classList.add('on');
-  wrap.classList.add('expl');
-  hubT.textContent=sv.s;
-  hubC.textContent=sv.i.length+' treatments';
-  $$('.wnode').forEach(function(b){b.setAttribute('aria-expanded',String(+b.dataset.i===i))});
-  $$('.arm').forEach(function(a){a.classList.toggle('on',+a.dataset.arm===i)});
-  xplX.focus();
-}
-function closeService(){
-  if(!xpl.classList.contains('on'))return;
-  xpl.classList.remove('on');
-  wrap.classList.remove('expl');
-  $$('.wnode').forEach(function(b){b.setAttribute('aria-expanded','false')});
-  $$('.arm').forEach(function(a){a.classList.remove('on')});
-  hubT.textContent='Choose a block';
-  hubC.textContent=SERVICES.length+' disciplines · '+TOTAL+' treatments';
-  if(lastFocus&&lastFocus.focus)lastFocus.focus();
-}
-wheel.addEventListener('click',function(e){
-  const b=e.target.closest('.wnode');
-  if(b)openService(+b.dataset.i);
-});
-xplX.onclick=closeService;
-xpl.addEventListener('click',function(e){if(e.target===xpl)closeService()});
-document.addEventListener('keydown',function(e){if(e.key==='Escape')closeService()});
 
 /* ---------- quotes ---------- */
 $('#quotes').innerHTML=QUOTES.map(function(o){
@@ -761,7 +641,7 @@ $('h1').classList.add('load');
 $$('h2').forEach(kinetic);
 
 /* ---------- scroll reveals (rAF-batched) ---------- */
-const revealTargets=$$('.sec h2,.sub,.steps li,blockquote,form,.info,.facts-grid>div,.hub,.wheel-wrap,.wnode');
+const revealTargets=$$('.sec h2,.sub,.svc section,.steps li,blockquote,form,.info,.facts-grid>div');
 if('IntersectionObserver' in window&&!REDUCED){
   const io=new IntersectionObserver(function(entries){
     entries.forEach(function(en){
