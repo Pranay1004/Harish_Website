@@ -214,7 +214,50 @@ figcaption{font-size:.85rem;color:var(--mut);margin-top:10px}
 .svc section.lead-svc h3{font-size:clamp(1.6rem,2.8vw,2.2rem);color:var(--ink)}
 .svc section.lead-svc ul{columns:3;column-gap:34px;margin-top:20px}
 .lead-svc li{break-inside:avoid}
-.mat{margin:26px 0 0;color:var(--mut);font-size:.93rem;max-width:80ch}
+
+/* ============================================================
+   BRANDS  (square wheel of logo tiles)
+   ============================================================ */
+.bwheel{
+  position:relative;width:min(700px,100%);aspect-ratio:1;
+  margin:0 auto;padding:0;list-style:none
+}
+.bhub{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:280px;padding:26px 22px;
+  background:var(--sf);border:1px solid var(--ln);border-radius:16px;
+  box-shadow:var(--sh);display:flex;
+  align-items:center;justify-content:center;text-align:center;z-index:2
+}
+.bhub-t{
+  font:800 clamp(1.15rem,2.2vw,1.3rem)/1.25 Archivo;font-variation-settings:'wdth' 74;
+  margin:0;
+  background:linear-gradient(180deg,var(--y),var(--y2));
+  -webkit-background-clip:text;background-clip:text;color:transparent
+}
+.brand{
+  position:absolute;left:50%;top:50%;width:106px;height:106px;
+  margin:-53px 0 0 -53px;padding:8px 7px 7px;
+  background:var(--sf);border:1px solid var(--ln);border-radius:14px;
+  box-shadow:0 6px 18px rgba(20,40,92,.08);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+  text-align:center;
+  transform:rotate(var(--a)) translateY(-273px) rotate(calc(-1 * var(--a))) scale(var(--sc,1));
+  transition:transform .28s cubic-bezier(.2,.8,.2,1),border-color .25s ease,box-shadow .25s ease
+}
+.brand:hover{--sc:1.07;border-color:var(--y);box-shadow:0 16px 34px rgba(20,40,92,.18)}
+.brand-img{display:flex;align-items:center;justify-content:center;width:100%;flex:1;min-height:0}
+.brand-img img{max-width:100%;max-height:100%;object-fit:contain}
+.brand-name{
+  font:700 .62rem/1.15 Archivo;letter-spacing:.045em;
+  text-transform:uppercase;color:var(--ink);max-width:100%
+}
+/* combined reveal + hover transitions (beats the generic .mo rule) */
+.brand.mo{
+  transition:opacity .8s ease,translate .8s cubic-bezier(.2,.8,.2,1),
+             transform .28s cubic-bezier(.2,.8,.2,1),
+             border-color .25s ease,box-shadow .25s ease
+}
 
 /* ============================================================
    WORK GRID
@@ -349,6 +392,21 @@ dialog .icon{position:absolute;background:rgba(0,0,0,.55);color:#fff;border-colo
   .quotes{grid-template-columns:1fr}
   .split{grid-template-columns:1fr}
   .grid{grid-template-columns:repeat(2,1fr)}
+  .bwheel{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:14px;
+    width:100%;max-width:640px;aspect-ratio:auto
+  }
+  .bwheel:before,.bwheel:after{display:none}
+  .bhub{
+    position:static;transform:none;grid-column:1/-1;
+    width:auto;min-height:0;padding:18px;margin-top:2px
+  }
+  .brand{
+    position:static;width:auto;height:auto;margin:0;aspect-ratio:1;
+    padding:14px 12px 12px;transform:none
+  }
+  .brand:hover{transform:translateY(-4px)}
+  .brand-name{font-size:.78rem}
 }
 @media(max-width:760px){
   nav{
@@ -374,6 +432,10 @@ dialog .icon{position:absolute;background:rgba(0,0,0,.55);color:#fff;border-colo
   .grid{grid-template-columns:1fr}
   .grid button{aspect-ratio:16/9}
 }
+@media(max-width:560px){
+  .bwheel{grid-template-columns:repeat(2,1fr);gap:12px}
+  .brand-name{font-size:.74rem}
+}
 </style>
 </head>
 <body>
@@ -387,7 +449,7 @@ dialog .icon{position:absolute;background:rgba(0,0,0,.55);color:#fff;border-colo
       <span>Vaishnavi<small>Construction</small></span>
     </a>
     <nav id="nav" aria-label="Main">
-      <a href="#services">Services</a><a href="#work">Our work</a><a href="#process">Process</a><a href="#clients">Clients</a><a href="#contact">Contact</a>
+      <a href="#services">Services</a><a href="#brands">Brands</a><a href="#work">Our work</a><a href="#process">Process</a><a href="#clients">Clients</a><a href="#contact">Contact</a>
     </nav>
     <a class="btn ghost call" href="tel:+919833035703">Call +91 98330 35703</a>
     <button id="theme" class="icon" aria-label="Switch colour theme"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 4v16"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
@@ -431,8 +493,15 @@ dialog .icon{position:absolute;background:rgba(0,0,0,.55);color:#fff;border-colo
     <h2>Professional repair, interior and RCC services</h2>
     <p class="sub">From waterproofing and structural repair to interior finishes and RCC construction, we manage every stage with care and accountability.</p>
     <div id="svc" class="svc"></div>
-    <p class="mat">Materials we apply include Dr. Fixit, Fosroc, Sika, BASF, Asian Paints, Berger, Jotun, Astral, Finolex, Roff, Atul and Sunanda.</p>
     <noscript><p style="margin-top:20px;color:var(--mut)">Enable JavaScript to browse the service list, or call <a href="tel:+919833035703">+91 98330 35703</a> for the full breakdown.</p></noscript>
+  </section>
+
+  <!-- ============ BRANDS (square wheel) ============ -->
+  <section id="brands" class="wrap sec">
+    <ul class="bwheel" id="bwheel" aria-label="Brands we build with">
+      <li class="bhub mo"><h2 class="bhub-t">Brands we build with</h2></li>
+    </ul>
+    <noscript><p style="margin-top:20px;color:var(--mut);text-align:center">Asian Paints, Astral, BASF, Berger, Dr. Fixit, Finolex, Fosroc, Jotun, Roff, Sika and Sunanda.</p></noscript>
   </section>
 
   <!-- ============ WORK ============ -->
@@ -575,6 +644,21 @@ $('#svc').innerHTML=SERVICES.map(function(sv){
          sv.i.map(function(t){return '<li>'+t+'</li>'}).join('')+'</ul></section>';
 }).join('');
 
+/* ---------- brand wheel ---------- */
+const BRANDS=[
+  ['asianpaint','Asian Paints'],['astral','Astral Pipes'],['basf','BASF'],
+  ['bergerpaints','Berger Paints'],['drfixit','Dr. Fixit'],['finolex','Finolex'],
+  ['fosroc','Fosroc'],['jotun','Jotun'],['roff','Roff'],['sika','Sika'],
+  ['sunanda','Sunanda']
+];
+const BSTEP=360/BRANDS.length;
+$('#bwheel').insertAdjacentHTML('afterbegin',BRANDS.map(function(b,i){
+  return '<li class="brand mo" style="--a:'+(i*BSTEP).toFixed(3)+'deg;--i:'+i+'">'+
+         '<span class="brand-img"><img src="images/brands/'+b[0]+'.png" alt="'+b[1]+' logo" '+
+         'loading="lazy" decoding="async" width="240" height="240"></span>'+
+         '<span class="brand-name">'+b[1]+'</span></li>';
+}).join(''));
+
 /* ---------- quotes ---------- */
 $('#quotes').innerHTML=QUOTES.map(function(o){
   return '<blockquote><p>'+o.q+'</p><footer>'+o.w+'</footer></blockquote>';
@@ -649,7 +733,7 @@ $('h1').classList.add('load');
 $$('h2').forEach(kinetic);
 
 /* ---------- scroll reveals (rAF-batched) ---------- */
-const revealTargets=$$('.sec h2,.sub,.svc section,.steps li,blockquote,form,.info,.facts-grid>div');
+const revealTargets=$$('.sec h2,.sub,.svc section,.steps li,blockquote,form,.info,.facts-grid>div,.brand,.bhub');
 if('IntersectionObserver' in window&&!REDUCED){
   const io=new IntersectionObserver(function(entries){
     entries.forEach(function(en){
