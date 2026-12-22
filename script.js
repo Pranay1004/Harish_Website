@@ -1115,7 +1115,7 @@
       const details = detailsInput ? detailsInput.value.trim() : '';
 
       const message = [
-        'Hello Vaishnavi Builds,',
+        'Hello Vaishnavi Construction,',
         `Name: ${name}`,
         `Phone: ${phone}`,
         `Work type: ${workType}`,

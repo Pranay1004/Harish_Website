@@ -1,6 +1,6 @@
 /* ==========================================================================
-   VAISHNAVI BUILDS — Design System
-   Inspired by Ravel editorial scroll-film craft + Vaishnavi Builds heritage
+   VAISHNAVI CONSTRUCTION — Design System
+   Inspired by Ravel editorial scroll-film craft + Vaishnavi heritage
    ========================================================================== */
 
 :root {
@@ -474,7 +474,7 @@ button {
 }
 
 /* ==========================================================================
-   PINNED SCROLL FILM STAGE (Ravel choreography + real Vaishnavi Builds photos)
+   PINNED SCROLL FILM STAGE (Ravel choreography + real site photos)
    ========================================================================== */
 .film-track {
   position: relative;
@@ -2903,6 +2903,33 @@ dialog.lightbox::backdrop {
   .lightbox-next {
     inset-block-start: auto;
     inset-block-end: 78px;
+  }
+}
+
+@media (max-width: 375px) {
+  .nav-wrap {
+    gap: 10px;
+    padding-inline: 12px;
+  }
+  .brand-lockup {
+    gap: 8px;
+  }
+  .brand-symbol img {
+    width: 30px;
+    height: 30px;
+  }
+  .brand-words strong {
+    font-size: 0.94rem;
+  }
+  .brand-words small {
+    font-size: 0.5rem;
+    letter-spacing: 0.08em;
+  }
+  .menu-toggle {
+    gap: 6px;
+    padding: 0 11px;
+    min-block-size: 40px;
+    font-size: 0.82rem;
   }
 }
 
